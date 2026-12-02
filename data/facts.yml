@@ -61,7 +61,7 @@ roles:
     link: TODO     # lab page URL?
     decision: Study how AVs can explain their own mistakes
     because: An explanation you can check is how you catch an error
-    result: XAI methods tested on BDD-X data and V&V stress tests
+    result: In progress, using BDD-X data and V&V stress tests
     stack: [Python, BDD-X]
     details:
       - Studying XAI methods for catching autonomous-vehicle errors using BDD-X data and V&V stress tests.

@@ -41,7 +41,7 @@ What I worked on, why I made the call I did, and what came of it.
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/log/xai-dark-portrait.svg">
   <source media="(max-width: 600px)" srcset="./assets/log/xai-light-portrait.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/log/xai-dark.svg">
-  <img alt="UCSC XAI Lab, Research Auditor, Explainable AI for Autonomous Vehicles: Study how AVs can explain their own mistakes. XAI methods tested on BDD-X data and V&V stress tests." src="./assets/log/xai-light.svg" width="100%">
+  <img alt="UCSC XAI Lab, Research Auditor, Explainable AI for Autonomous Vehicles: Study how AVs can explain their own mistakes. In progress, using BDD-X data and V&V stress tests." src="./assets/log/xai-light.svg" width="100%">
 </picture>
 
 <details>

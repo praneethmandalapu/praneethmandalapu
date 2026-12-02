@@ -34,15 +34,23 @@ def rows_of(role):
             ("result", role["result"], "ink")]
 
 
-def wide(role, t):
+def wide_height(role):
+    """Height a wide card needs: the taller of its two columns."""
+    pad, size, lh, col, key_w = 36, 19, 28, 420, 120
+    rows = [wrap(v, size, 1200 - col - key_w - pad) for _, v, _ in rows_of(role)]
+    right = pad + 24 + sum(len(r) * lh + 8 for r in rows) + 40
+    title = len(wrap(role["title"], 16, col - pad - 40)[:2])
+    left = pad + 62 + 26 * title + 30 + 30
+    return max(200, right, left)
+
+
+def wide(role, t, H):
     W, pad = 1200, 36
     size, lh = 19, 28
     col = 420                       # where the decision rows start
     key_w = 120
     vw = W - col - key_w - pad
     rows = [(k, wrap(v, size, vw), c) for k, v, c in rows_of(role)]
-    nlines = sum(len(r[1]) for r in rows)
-    H = max(200, pad + 18 + nlines * lh + (len(rows) - 1) * 8 + 54)
 
     parts = [el("rect", {"x": 1, "y": 1, "width": W - 2, "height": H - 2, "rx": 8,
                          "fill": t["panel"], "stroke": t["grid"], "stroke_width": 1.5}),
@@ -68,7 +76,7 @@ def wide(role, t):
 
 def tall(role, t):
     W, pad = 800, 32
-    size, lh = 26, 36
+    size, lh = 30, 40
     body_w = W - 2 * pad - 10
     parts = [el("rect", {"x": 1, "y": 1, "width": W - 2, "height": 0, "rx": 10, "id": "bg",
                          "fill": t["panel"], "stroke": t["grid"], "stroke_width": 2}),
@@ -76,10 +84,10 @@ def tall(role, t):
     d, _ = text_path(role["org"], 44, x=pad + 8, y=pad + 44)
     parts.append(el("path", {"d": d, "fill": t["ink"]}))
     y = pad + 86
-    for ln in wrap(role["title"], 22, body_w)[:2]:
-        parts.append(text(pad + 10, y, ln, fill=t["ink"], font_size=22))
-        y += 32
-    parts.append(text(pad + 10, y, role["dates"], fill=t["muted"], font_size=22))
+    for ln in wrap(role["title"], 25, body_w)[:2]:
+        parts.append(text(pad + 10, y, ln, fill=t["ink"], font_size=25))
+        y += 34
+    parts.append(text(pad + 10, y, role["dates"], fill=t["muted"], font_size=25))
     y += 54
     for key, val, color in rows_of(role):
         parts.append(text(pad + 10, y, key, fill=t["detect"], font_size=size - 4))
@@ -97,11 +105,11 @@ def tall(role, t):
 def main():
     out = ROOT / "assets/log"
     out.mkdir(parents=True, exist_ok=True)
+    H = max(wide_height(r) for r in FACTS["roles"])     # one height for every card
     for role in FACTS["roles"]:
         for theme, t in tokens.THEMES.items():
-            for kind, fn in (("", wide), ("-portrait", tall)):
+            for kind, svg in (("", wide(role, t, H)), ("-portrait", tall(role, t))):
                 p = out / f"{role['id']}-{theme}{kind}.svg"
-                svg = fn(role, t)
                 p.write_text(svg)
                 print(f"{p.relative_to(ROOT)}  {len(svg) / 1024:.1f} KB")
 
