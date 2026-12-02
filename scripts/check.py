@@ -10,6 +10,7 @@ For each SVG:
   * writes checks/<name>/*.png and a contact sheet checks/contact-<name>.png
 """
 import asyncio
+import tempfile
 import re
 import sys
 from html import unescape
@@ -21,6 +22,8 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "checks"
 BUDGET_KB = 300
+# throwaway host pages live outside the repo; only PNGs land in checks/
+TMP = Path(tempfile.mkdtemp(prefix="profile-check-"))
 TIMES = [0, 1.5, 5]
 ENGINES = ["chromium", "firefox", "webkit"]
 
@@ -93,7 +96,7 @@ async def render(path):
                 # inside <img>, GitHub-ish column widths
                 for width in (830, 390):
                     page = await browser.new_page(viewport={"width": width + 32, "height": 900})
-                    host = d / f"img-{width}.html"
+                    host = TMP / f"{name}-img-{width}.html"
                     host.write_text(
                         f'<body style="margin:16px;background:#888">'
                         f'<img src="{url}" style="width:{width}px;display:block"></body>')
@@ -111,7 +114,7 @@ async def render(path):
         cells = "".join(
             f'<figure><img src="{f.as_uri()}"><figcaption>{label}</figcaption></figure>'
             for label, f in shots)
-        sheet_html = OUT / f"contact-{name}.html"
+        sheet_html = TMP / f"contact-{name}.html"
         sheet_html.write_text(
             "<style>body{margin:12px;background:#555;font:13px system-ui;color:#fff;"
             "display:grid;grid-template-columns:repeat(3,1fr);gap:10px}"
