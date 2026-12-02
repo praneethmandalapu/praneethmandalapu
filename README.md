@@ -121,7 +121,7 @@ It's a research demo, not for clinical use.
 - **[OncoPulse](https://github.com/praneethmandalapu/QBIHack)**: The first version, on an M4 MacBook Air. Breast (TCGA-BRCA) plus brain glioma (UCSF-LPTDG), 20 hand-picked patients. GitHub Pages viewer built from docs/index.html.
 - **PitWall** (in progress): Real-time EV telemetry platform. Streams 18 CAN signals at 10 Hz through Redis Streams and WebSockets at 100 ms latency. Every run stored in TimescaleDB for replay and run-to-run comparison.
 - **[praneethmandalapu.github.io](https://github.com/praneethmandalapu/praneethmandalapu.github.io)**: Portfolio site (TypeScript).
-- **[pmcposthog](https://github.com/praneethmandalapu/pmcposthog)**: Feature demo and slides.
+- **[pmcposthog](https://github.com/praneethmandalapu/pmcposthog)**: Crew, a student prototype of a PostHog feature, on sample data.
 
 ## Tools
 

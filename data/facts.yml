@@ -148,7 +148,7 @@ projects:
   - id: pmcposthog
     name: pmcposthog
     repo: https://github.com/praneethmandalapu/pmcposthog
-    tagline: Feature demo and slides   # TODO: read the repo, write a real line
+    tagline: Crew, a student prototype of a PostHog feature, on sample data
     source: handoff
 
 skills:
