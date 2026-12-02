@@ -62,6 +62,11 @@ def main():
                 "project of mine (DMV audit tool, OncoVision, Formula Slug telemetry, XAI "
                 "research), with a short reason next to each.")
     sk = F["skills"]
+    demo = F["oncovision_demo"]["scenarios"]
+    onco_alt = (f'OncoVision, {onco["award"]}: simulated tumour growth over 180 days for one patient '
+                f'under two what-if plans. Modelled burden rises {demo["no_further_treatment"]["change"]} '
+                f'with no further treatment and {demo["tmz_plus_ttfields"]["change"]} with TMZ + TTFields. '
+                'Illustrative research simulation, not a prediction.')
 
     readme = f"""{picture("assets/hero", hero_alt)}
 
@@ -78,7 +83,7 @@ What I worked on, why I made the call I did, and what came of it.
 {chr(10).join(role_block(r) for r in F["roles"])}
 ## OncoVision
 
-<a href="{onco["repo"]}"><img src="./assets/oncovision.svg" width="100%" alt="OncoVision: {onco["award"]}"/></a>
+{picture("assets/oncovision", onco_alt, onco["repo"])}
 
 {onco["tagline"]}. **{onco["award"]}.** I built it end to end.
 

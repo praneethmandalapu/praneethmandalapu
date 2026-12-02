@@ -157,11 +157,23 @@ skills:
   systems: [Linux, CAN bus, CUDA, Docker, Git, GitHub Actions, Redis, TimescaleDB, AWS (S3, Athena)]
   source: resume
 
+# OncoVision card: real simulator output from the repo's viewer fixtures.
+# build_oncovision.py recomputes these from the data and fails if they differ.
+oncovision_demo:
+  source: bmvinesh/oncovision web/data-fixture (whatif_cases.json + whatif/PatientID_0036/*.u8)
+  dataset: MU-Glioma-Post
+  patient: PatientID_0036     # shown only as "one patient"; no clinical details on the card
+  horizon_days: 180
+  scenarios:
+    no_further_treatment: {label: no further treatment, change: "+247%"}
+    tmz_plus_ttfields: {label: TMZ + TTFields, change: "+109%"}
+  note: illustrative research simulation · not a prediction for any patient
+
 # Numbers that may appear in any SVG. check.py treats any other number in
 # visible SVG text as a failure (dates and years are allowed separately).
 allowed_numbers: ["4.0", "750+", "500+", "2", "3M+", "15+", "50+", "45", "8", "4th", "300+",
                   "7x", "33B", "69", "442", "456", "0", "676", "0.74", "AUC", "18", "10", "100",
-                  "20", "4"]
+                  "20", "4", "180", "247%", "109%"]
 
 # Hero scene copy. Each object is one piece of work; `what` is the detection
 # (blue), `why` is the explanation (amber). review: true (wording is mine)

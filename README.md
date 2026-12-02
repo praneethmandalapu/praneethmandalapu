@@ -90,7 +90,14 @@ What I worked on, why I made the call I did, and what came of it.
 
 ## OncoVision
 
-<a href="https://github.com/bmvinesh/oncovision"><img src="./assets/oncovision.svg" width="100%" alt="OncoVision: 4th of 300+ · ASUS x NVIDIA AI Hackathon"/></a>
+<a href="https://github.com/bmvinesh/oncovision">
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/oncovision-dark-portrait.svg">
+  <source media="(max-width: 600px)" srcset="./assets/oncovision-light-portrait.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/oncovision-dark.svg">
+  <img alt="OncoVision, 4th of 300+ · ASUS x NVIDIA AI Hackathon: simulated tumour growth over 180 days for one patient under two what-if plans. Modelled burden rises +247% with no further treatment and +109% with TMZ + TTFields. Illustrative research simulation, not a prediction." src="./assets/oncovision-light.svg" width="100%">
+</picture>
+</a>
 
 Glioma growth forecasting, fully on-device. **4th of 300+ · ASUS x NVIDIA AI Hackathon.** I built it end to end.
 
