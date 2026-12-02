@@ -1,0 +1,163 @@
+# Single source of truth for every claim on the profile.
+# Every asset reads from here. scripts/check.py fails the build if an SVG
+# shows a number that isn't listed in this file.
+#
+# source: resume = Meta_Resume_Praneeth.pdf (wins conflicts, decided 2026-12-01)
+#         handoff = profile handoff doc, section 2
+#         repo = the linked GitHub repo itself
+# TODO(praneeth): review every entry. Anything marked `review: true` is a
+#                 wording choice of mine, not a copy of the source.
+
+person:
+  name: Praneeth Mandalapu
+  location: Santa Cruz, CA
+  links:
+    portfolio: https://praneethmandalapu.github.io
+    github: https://github.com/praneethmandalapu
+    linkedin: TODO          # waiting on Praneeth
+    email: TODO             # show or hide? waiting on Praneeth
+  why_cs: >-
+    I got into CS because it's open-ended. You can build almost anything with code.
+  source: handoff
+
+education:
+  school: University of California, Santa Cruz
+  degree: B.S. Computer Science
+  dates: Sept 2025 – May 2028
+  gpa: "4.0"
+  honors:
+    - Dean's Award Scholarship
+    - Best UI/UX (SlugSync), UCSC Hackathon
+    - SkillsUSA State Semifinalist (IoT)
+  source: resume
+
+roles:
+  - id: dmv
+    org: California DMV
+    team: Digital Transformation Office
+    title: Software Engineering Intern
+    dates: Summer 2026 – present
+    link: https://www.dmv.ca.gov
+    decision: Ship an LLM audit tool auditors can trust
+    because: PII stripped by rules before every model call; checked against 500+ auditor-verified records
+    result: Adopted by the audit team · 750+ auditor hrs/yr saved
+    stack: [Python, FastAPI, OCR, Docker]
+    details:
+      - Containerized Python/FastAPI service that audits truck trip logs against Google Maps routes.
+      - OCRs PDFs (RapidOCR/Tesseract) and uses an LLM judge to filter out irrelevant fields.
+      - Rule-based PII stripping before every model call. Adopted by the audit team, saving 750+ auditor hours a year.
+      - Test harness checks extractions against 500+ auditor-verified records and matches every field on PDF audits.
+      - Integrated existing fingerprint scanners with Salesforce Cloud, cutting about 2 minutes of manual work per counter visit.
+      - Building a customer-facing PWA chatbot to replace DMV QR codes and track each customer's completed steps.
+      - Built Tableau dashboards on S3 / Athena / Snowflake / Redshift, escalated to Director level.   # source: handoff only
+    source: resume
+    review: true   # decision/because/result wording is mine
+
+  - id: xai
+    org: UCSC XAI Lab
+    team: Prof. Leilani H. Gilpin
+    title: Research Auditor, Explainable AI for Autonomous Vehicles
+    dates: Sept 2026 – present
+    link: TODO     # lab page URL?
+    decision: Study how AVs can explain their own mistakes
+    because: An explanation you can check is how you catch an error
+    result: XAI methods tested on BDD-X data and V&V stress tests
+    stack: [Python, BDD-X]
+    details:
+      - Studying XAI methods for catching autonomous-vehicle errors using BDD-X data and V&V stress tests.
+    source: resume
+    review: true
+
+  - id: fs
+    org: Formula Slug
+    team: UCSC Formula SAE Racing
+    title: Data Systems & Telemetry Engineer
+    dates: Sept 2025 – present
+    link: https://github.com/praneethmandalapu/praneethmandalapu-onboarding-fs25
+    decision: Trust the car's data before anyone analyzes it
+    because: Schema checks isolate corrupted CAN packets
+    result: 3M+ CAN data points parsed · 15+ contributors on one Git flow
+    stack: [Python, C++, CAN bus, Git]
+    details:
+      - Python ETL pipelines parsing 3M+ CAN bus data points, with schema checks isolating corrupted packets.
+      - Battery thermal models in Python and C++ for pack heat dissipation, helping optimize power on straightaways.
+      - Managed branching, code review, and release tagging in Git across 15+ software and hardware contributors.
+    source: resume
+    review: true
+
+  - id: peoplesense
+    org: PeopleSense.ai
+    team: IoT occupancy sensing
+    title: Engineering Intern
+    dates: May 2024 – Dec 2024
+    link: https://peoplesense.ai
+    decision: Automate the checks nobody wanted to run by hand
+    because: Every IoT node needed the same validation, diagnostics, and flash
+    result: Per-device verification 45 → under 8 min across 50+ nodes
+    stack: [Python, Bash, Linux]
+    details:
+      - Automated hardware validation, network diagnostics, and firmware flashing across 50+ Linux IoT nodes in Python and Bash.
+      - Cut per-device verification from 45 to under 8 minutes.
+      - Pitched a phone-based BLE/Wi-Fi scanning extension to the sensing SDK.   # source: handoff
+    source: resume
+    review: true
+
+projects:
+  - id: oncovision
+    name: OncoVision
+    repo: https://github.com/bmvinesh/oncovision
+    tagline: Glioma growth forecasting, fully on-device
+    date: Oct 2026
+    award: 4th of 300+ · ASUS x NVIDIA AI Hackathon
+    note: research demo · not for clinical use
+    facts:
+      - Built end to end on an NVIDIA GB10 (ASUS Ascent GX10) with a 3D viewer.
+      - Batched 3D reaction-diffusion solver in PyTorch/CUDA, 7x faster than NumPy.
+      - 33B-parameter LLM served on-device at 69 tokens/s, so no patient data left the machine.
+      - Rule-based judge removed 442 of 456 injected errors in the LLM's explanations, with zero false alarms.
+      - XGBoost risk and growth models trained on 676 patients; pooled AUC 0.74 on held-out data.
+    stack: [Python, PyTorch, CUDA, XGBoost, FastAPI, Ollama, Three.js]
+    source: resume
+
+  - id: oncopulse
+    name: OncoPulse
+    repo: https://github.com/praneethmandalapu/QBIHack
+    tagline: The first version, on an M4 MacBook Air
+    facts:
+      - Breast (TCGA-BRCA) plus brain glioma (UCSF-LPTDG), 20 hand-picked patients.
+      - GitHub Pages viewer built from docs/index.html.
+    source: handoff
+
+  - id: pitwall
+    name: PitWall
+    repo: null          # decided: mention, no link
+    status: in progress
+    tagline: Real-time EV telemetry platform
+    facts:
+      - Streams 18 CAN signals at 10 Hz through Redis Streams and WebSockets at 100 ms latency.
+      - Every run stored in TimescaleDB for replay and run-to-run comparison.
+    source: resume
+
+  - id: portfolio
+    name: praneethmandalapu.github.io
+    repo: https://github.com/praneethmandalapu/praneethmandalapu.github.io
+    tagline: Portfolio site (TypeScript)
+    source: handoff
+
+  - id: pmcposthog
+    name: pmcposthog
+    repo: https://github.com/praneethmandalapu/pmcposthog
+    tagline: Feature demo and slides   # TODO: read the repo, write a real line
+    source: handoff
+
+skills:
+  languages: [Python, C, C++, SQL, Bash, RISC-V Assembly, TypeScript]
+  data: [NumPy, Pandas, PyTorch, scikit-learn, XGBoost, SciPy, Polars, FastAPI, pytest]
+  systems: [Linux, CAN bus, CUDA, Docker, Git, GitHub Actions, Redis, TimescaleDB, AWS (S3, Athena)]
+  source: resume
+
+# Numbers that may appear in any SVG. check.py treats any other number in
+# visible SVG text as a failure (dates and years are allowed separately).
+allowed_numbers: ["4.0", "750+", "500+", "2", "3M+", "15+", "50+", "45", "8", "4th", "300+",
+                  "7x", "33B", "69", "442", "456", "0", "676", "0.74", "AUC", "18", "10", "100",
+                  "20", "4"]
