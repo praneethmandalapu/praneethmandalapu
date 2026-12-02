@@ -1,6 +1,6 @@
 """Render + budget + honesty checks for every generated SVG.
 
-usage: python -m scripts.check [glob ...]   (default: assets/*.svg generated/*.svg)
+usage: python -m scripts.check [glob ...]   (default: assets/*.svg assets/log/*.svg generated/*.svg)
 
 For each SVG:
   * static checks: size budget, no external references, numbers vs facts.yml
@@ -48,7 +48,10 @@ def static_checks(path, facts):
         errs.append("missing <title> (accessible name)")
     if "prefers-reduced-motion" not in s:
         errs.append("missing reduced-motion block")
-    # honesty: every number in visible text must come from facts.yml
+    # honesty: every number in visible text must come from facts.yml.
+    # generated/ is drawn from live GitHub data, so it is exempt.
+    if "generated" in path.parts:
+        return kb, sorted(set(errs))
     allowed = set(facts.get("allowed_numbers", []))
     seen = " ".join(unescape(t) for t in re.findall(r"<text[^>]*>(.*?)</text>", s))
     seen = re.sub(r"#[0-9A-Fa-f]{6}\b", "", seen)  # color swatch labels
@@ -144,4 +147,4 @@ def main(globs):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["assets/*.svg", "generated/*.svg"])
+    main(sys.argv[1:] or ["assets/*.svg", "assets/log/*.svg", "generated/*.svg"])

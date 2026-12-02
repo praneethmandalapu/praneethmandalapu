@@ -126,3 +126,23 @@ It's a research demo, not for clinical use.
 ## Tools
 
 Mostly Python. Also C, C++, SQL, Bash, RISC-V Assembly, TypeScript. NumPy, Pandas, PyTorch, scikit-learn, XGBoost, SciPy, Docker, AWS (S3, Athena), CUDA, and a lot of Linux.
+
+## Telemetry
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./generated/telemetry-dark-portrait.svg">
+  <source media="(max-width: 600px)" srcset="./generated/telemetry-light-portrait.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/telemetry-dark.svg">
+  <img alt="Live telemetry strip: my last push, what I'm on this week, public contributions over the last 30 days, and languages by bytes." src="./generated/telemetry-light.svg" width="100%">
+</picture>
+
+## Route planner
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./generated/planner-dark-portrait.svg">
+  <source media="(max-width: 600px)" srcset="./generated/planner-light-portrait.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/planner-dark.svg">
+  <img alt="Route planner: my public contribution calendar drawn as an occupancy grid, with an A* planner driving through my busiest days in date order." src="./generated/planner-light.svg" width="100%">
+</picture>
+
+My contribution calendar as an occupancy grid. Weeks run left to right and weekdays are lanes. An A* planner visits my busiest days in date order, and changing lanes costs more than driving straight. Both panels rebuild every morning from public GitHub data.

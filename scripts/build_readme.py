@@ -109,6 +109,16 @@ It's a {onco["note"].replace(" · ", ", ")}.
 ## Tools
 
 Mostly {sk["languages"][0]}. Also {", ".join(sk["languages"][1:])}. {", ".join(sk["data"][:6])}, Docker, AWS (S3, Athena), CUDA, and a lot of Linux.
+
+## Telemetry
+
+{picture("generated/telemetry", "Live telemetry strip: my last push, what I'm on this week, public contributions over the last 30 days, and languages by bytes.")}
+
+## Route planner
+
+{picture("generated/planner", "Route planner: my public contribution calendar drawn as an occupancy grid, with an A* planner driving through my busiest days in date order.")}
+
+My contribution calendar as an occupancy grid. Weeks run left to right and weekdays are lanes. An A* planner visits my busiest days in date order, and changing lanes costs more than driving straight. Both panels rebuild every morning from public GitHub data.
 """
     (ROOT / "README.md").write_text(readme)
     print("README.md written,", len(readme.splitlines()), "lines")

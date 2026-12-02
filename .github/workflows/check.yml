@@ -1,0 +1,26 @@
+name: check
+
+# Budgets, honesty and render checks on every branch except main, and on PRs.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - name: README is up to date with facts.yml
+        run: python -m scripts.build_readme && git diff --exit-code README.md
+      - run: python -m scripts.check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-sheets
+          path: checks/contact-*.png

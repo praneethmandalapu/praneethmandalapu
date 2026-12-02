@@ -1,0 +1,8 @@
+# The one file you edit by hand: what you're on this week, three short lines max.
+# If `updated` is more than 21 days old, the strip says "nothing new logged".
+# Pushing a change to this file rebuilds the live panels.
+updated: 2026-12-01
+items:
+  - LLM tools at the DMV
+  - "XAI: BDD-X, V&V tests"
+  - PitWall, in progress
