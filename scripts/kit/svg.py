@@ -45,7 +45,7 @@ def doc(w, h, body, css="", title=None, desc=None):
     if desc:
         head += el("desc", None, escape(desc))
     style = (
-        f"text{{font-family:{MONO}}}.sans{{font-family:{SANS}}}"
+        f"text{{font-family:{MONO};white-space:pre}}.sans{{font-family:{SANS}}}"
         + css + REDUCED_MOTION
     )
     return (

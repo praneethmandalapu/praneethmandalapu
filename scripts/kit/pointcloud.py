@@ -66,12 +66,12 @@ EDGES = [(0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4),
          (0, 4), (1, 5), (2, 6), (3, 7)]
 
 
-def scan(boxes, sensor_z=1.8, beams=40, elev=(-0.42, 0.06), az_fov=1.9,
-         az_steps=260, max_range=60.0, dropout=0.35, seed=7, shapes=None):
+def scan(parts, sensor_z=1.8, beams=40, elev=(-0.42, 0.06), az_fov=1.9,
+         az_steps=260, max_range=60.0, dropout=0.35, obj_dropout=0.15, seed=7):
     """Cast rays. Returns hits (N,3) and which object each hit (-1 = ground).
 
-    `shapes` optionally maps a box index to a function(points)->bool mask that
-    carves the box into a rougher silhouette (a car, a person).
+    `parts` is a list of (Box, object_id). An object made of several boxes
+    (a car = body + cabin) gets a believable silhouette with correct occlusion.
     """
     rng = np.random.default_rng(seed)
     e = np.linspace(elev[0], elev[1], beams)
@@ -91,38 +91,117 @@ def scan(boxes, sensor_z=1.8, beams=40, elev=(-0.42, 0.06), az_fov=1.9,
     hit = tg < max_range
     t_best[hit], who[hit] = tg[hit], -1
 
-    for i, b in enumerate(boxes):
+    for b, obj in parts:
         with np.errstate(divide="ignore", invalid="ignore"):
             t1 = (b.lo - o) / d
             t2 = (b.hi - o) / d
         tmin = np.nanmax(np.minimum(t1, t2), 1)
         tmax = np.nanmin(np.maximum(t1, t2), 1)
         ok = (tmax >= tmin) & (tmin > 0) & (tmin < t_best)
-        if shapes and i in shapes:
-            p = o + d * tmin[:, None]
-            ok &= shapes[i](p)
-        t_best[ok], who[ok] = tmin[ok], i
+        t_best[ok], who[ok] = tmin[ok], obj
 
-    keep = (who > -2) & (rng.random(len(d)) > dropout)
+    r = rng.random(len(d))
+    keep = (who > -2) & np.where(who >= 0, r > obj_dropout, r > dropout)
     pts = o + d[keep] * t_best[keep, None]
     pts += rng.normal(0, 0.012, pts.shape)
     return pts, who[keep]
 
 
+def bounds(boxes):
+    """Axis-aligned box enclosing several part boxes (the detection box)."""
+    lo = np.min([b.lo for b in boxes], 0)
+    hi = np.max([b.hi for b in boxes], 0)
+    return Box(x=(lo[0] + hi[0]) / 2, y=(lo[1] + hi[1]) / 2,
+               w=hi[0] - lo[0], l=hi[1] - lo[1], h=hi[2])
+
+
+# --- object kits: each returns part boxes around a ground position -------------
+
+def lift(b, z0):
+    """A box whose bottom sits at z0 instead of the ground."""
+    class Lifted(Box):
+        @property
+        def lo(self):
+            return np.array([self.x - self.w / 2, self.y - self.l / 2, z0])
+
+        @property
+        def hi(self):
+            return np.array([self.x + self.w / 2, self.y + self.l / 2, z0 + self.h])
+    return Lifted(b.x, b.y, b.w, b.l, b.h)
+
+
+def sedan(x, y):
+    return [Box(x, y, 1.85, 4.5, 0.85),
+            lift(Box(x, y - 0.25, 1.6, 2.3, 0.6), 0.85)]
+
+
+def formula_car(x, y):
+    parts = [lift(Box(x, y, 0.8, 3.2, 0.45), 0.08),            # tub
+             lift(Box(x, y - 1.75, 1.5, 0.35, 0.12), 0.85),     # rear wing
+             lift(Box(x, y + 1.75, 1.5, 0.3, 0.08), 0.1),       # front wing
+             lift(Box(x, y - 0.1, 0.4, 0.5, 0.35), 0.5)]        # driver/halo
+    for dx in (-0.75, 0.75):
+        for dy in (-1.2, 1.15):
+            parts.append(Box(x + dx, y + dy, 0.35, 0.6, 0.6))  # wheels
+    return parts
+
+
+def person(x, y):
+    return [Box(x - 0.1, y, 0.16, 0.25, 0.85), Box(x + 0.1, y, 0.16, 0.25, 0.85),
+            lift(Box(x, y, 0.45, 0.28, 0.6), 0.85),
+            lift(Box(x, y, 0.22, 0.22, 0.25), 1.48)]
+
+
+def kiosk(x, y):
+    """Tall terminal-like block for the DMV tool, with a screen ledge."""
+    return [Box(x, y, 1.4, 1.2, 2.2), lift(Box(x, y + 0.45, 1.4, 0.6, 0.12), 1.3)]
+
+
 def band_paths(xy, band, widths, colors, cls="pc", clip=None):
-    """Encode points as one path per band."""
+    """Encode points as one path per band (absolute colors; simple, no reuse)."""
     out = []
     for b, color in enumerate(colors):
-        sel = xy[band == b]
-        if not len(sel):
-            continue
-        if clip is not None:
-            x0, y0, x1, y1 = clip
-            m = (sel[:, 0] > x0) & (sel[:, 0] < x1) & (sel[:, 1] > y0) & (sel[:, 1] < y1)
-            sel = sel[m]
-        d = "".join(f"M{int(round(x))} {int(round(y))}h0" for x, y in sel)
-        out.append(el("path", {"d": d, "stroke": color, "stroke_width": widths[b],
-                               "stroke_linecap": "round", "class": f"{cls} b{b}"}))
+        d = _encode(xy[band == b], clip)
+        if d:
+            out.append(el("path", {"d": d, "stroke": color, "stroke_width": widths[b],
+                                   "stroke_linecap": "round", "class": f"{cls} b{b}"}))
+    return "".join(out)
+
+
+def cloud_symbol(xy, band, nbands, clip=None, id_="cloud"):
+    """One reusable <g id> of band paths styled only by CSS variables.
+
+    Draw it with <use href="#cloud" style="--c0:..;--w0:.."> as many times as
+    needed (base layer, sweep highlight) without repeating the point data.
+    """
+    paths = []
+    for b in range(nbands):
+        d = _encode(xy[band == b], clip)
+        if d:
+            paths.append(el("path", {"d": d, "class": f"b{b}"}))
+    css = "".join(f".b{b}{{stroke:var(--c{b});stroke-width:var(--w{b})}}" for b in range(nbands))
+    css += f"#{id_} path{{fill:none;stroke-linecap:round}}"
+    return el("g", {"id": id_}, *paths), css
+
+
+def cloud_vars(colors, widths):
+    return ";".join(f"--c{b}:{c};--w{b}:{n(w)}" for b, (c, w) in enumerate(zip(colors, widths)))
+
+
+def _encode(sel, clip):
+    """Zero-length segments with relative moves, sorted so deltas stay short."""
+    if clip is not None and len(sel):
+        x0, y0, x1, y1 = clip
+        m = (sel[:, 0] > x0) & (sel[:, 0] < x1) & (sel[:, 1] > y0) & (sel[:, 1] < y1)
+        sel = sel[m]
+    if not len(sel):
+        return ""
+    q = np.round(sel).astype(int)
+    q = q[np.lexsort((q[:, 0], q[:, 1] // 6))]       # scanline-ish order
+    q = np.unique(q, axis=0) if len(q) < 3 else q
+    out = [f"M{q[0][0]} {q[0][1]}h0"]
+    for (px, py), (x, y) in zip(q[:-1], q[1:]):
+        out.append(f"m{x - px} {y - py}h0".replace(" -", "-"))
     return "".join(out)
 
 

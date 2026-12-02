@@ -161,3 +161,40 @@ skills:
 allowed_numbers: ["4.0", "750+", "500+", "2", "3M+", "15+", "50+", "45", "8", "4th", "300+",
                   "7x", "33B", "69", "442", "456", "0", "676", "0.74", "AUC", "18", "10", "100",
                   "20", "4"]
+
+# Hero scene copy. Each object is one piece of work; `what` is the detection
+# (blue), `why` is the explanation (amber). review: true (wording is mine)
+hero:
+  tagline: CS student at UC Santa Cruz. This is what my car sees.
+  objects:
+    - id: dmv
+      what: llm_audit_tool · CA DMV · deployed
+      why: "why: strips PII by rules before any model call"
+      what_short: llm_audit_tool
+      why_short: "why: PII stripped first"
+    - id: oncovision
+      what: oncovision · 4th of 300+
+      why: "why: forecasts glioma growth, fully on-device"
+      what_short: oncovision · 4th of 300+
+      why_short: "why: runs fully on-device"
+    - id: fs
+      what: can_telemetry · Formula Slug
+      why: "why: 3M+ CAN points, schema-checked"
+      what_short: can_telemetry
+      why_short: "why: 3M+ CAN points checked"
+    - id: xai
+      what: xai_for_avs · UCSC XAI Lab
+      why: "why: a car should explain its decisions"
+      what_short: xai_for_avs
+      why_short: "why: cars should explain"
+  log:
+    - "scan   4 objects in view"
+    - "keep   llm_audit_tool"
+    - "why    750+ auditor hrs/yr saved"
+    - "keep   oncovision"
+    - "why    4th of 300+, runs on-device"
+    - "keep   can_telemetry"
+    - "why    3M+ CAN points checked"
+    - "keep   xai_for_avs"
+    - "why    explanations you can check"
+    - "plan   scroll down for details"
