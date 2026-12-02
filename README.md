@@ -1,94 +1,121 @@
-<div align="center">
-
-<img src="./assets/header.svg" width="100%" alt="Praneeth Mandalapu"/>
-
-<img src="./assets/typing.svg" width="760" alt="typing intro"/>
-
-<a href="https://praneethmandalapu.github.io"><img src="https://img.shields.io/badge/portfolio-praneethmandalapu.github.io-7dd3fc?style=for-the-badge&labelColor=0d1117" alt="portfolio"/></a>
-<img src="https://komarev.com/ghpvc/?username=praneethmandalapu&style=for-the-badge&color=a78bfa&label=profile+views" alt="profile views"/>
-
-</div>
-
-<br/>
-
-### 👋 hey, I'm Praneeth
-
-CS student at UC Santa Cruz. I got into CS because you can build almost anything with code, and I still like that part the most. These days that means LLM tooling that real auditors use, research on making self-driving cars explain themselves, and hackathon projects that get way out of hand.
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**🏛️ California DMV** · *SWE Intern*<br/>
-<sub>Intelligent Automation · Digital Transformation Office</sub>
-
-Built an LLM audit tool (Python, OCR, Claude API) that's now deployed and saves auditors ~750 hours. Also built director-level Tableau dashboards on S3 / Athena / Snowflake.
-
-</td>
-<td width="50%" valign="top">
-
-**🚗 AIEA Lab, UCSC** · *Undergrad Researcher*<br/>
-<sub>Prof. Leilani H. Gilpin</sub>
-
-Explainable AI for autonomous vehicles. I work on getting AVs to show why they made a decision, not just what they did.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**🏎️ Formula Slug** · *Data Team*<br/>
-<sub>UCSC Formula SAE Electric</sub>
-
-Was on the data team for the EV ([onboarding work](https://github.com/praneethmandalapu/praneethmandalapu-onboarding-fs25)).
-
-</td>
-<td width="50%" valign="top">
-
-**📡 PeopleSense.ai** · *Engineering Intern*<br/>
-<sub>IoT occupancy sensing</sub>
-
-Did IoT deployment and pitched a phone-based BLE / Wi-Fi scanning extension to the sensing SDK.
-
-</td>
-</tr>
-</table>
-
-<br/>
-
-### 🔬 featured
-
-<a href="https://github.com/bmvinesh/oncovision"><img src="./assets/oncovision.svg" width="100%" alt="OncoVision: 4th of 300+ at the ASUS x NVIDIA AI Hackathon"/></a>
-
-OncoVision forecasts glioma growth using a molecular risk model plus a 3D reaction-diffusion simulation, seeded from each patient's real tumor mask. Everything runs on-device on the ASUS Ascent GX10, including the LLM that explains the forecast, and you can explore it all in an interactive 3D viewer. It started as **[OncoPulse](https://github.com/praneethmandalapu/QBIHack)** on a MacBook Air with 20 hand-picked patients. The GX10 let us scale it to full cohorts across three datasets.
-
-<br/>
-
-### 🧰 tools
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,ts,js,java,cpp,pytorch,html,css&theme=dark" alt="languages and frameworks"/><br/>
-  <img src="https://skillicons.dev/icons?i=aws,git,github,linux,vscode,raspberrypi&theme=dark" alt="tools"/>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Claude_API-191919?style=flat-square&logo=anthropic&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Tableau-E97627?style=flat-square&logo=tableau&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Snowflake-29B5E8?style=flat-square&logo=snowflake&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Athena-232F3E?style=flat-square&logo=amazonaws&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white"/>
-</p>
-
-<br/>
-
-<div align="center">
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/praneethmandalapu/praneethmandalapu/output/snake-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/praneethmandalapu/praneethmandalapu/output/snake.svg"/>
-  <img alt="contribution snake" src="https://raw.githubusercontent.com/praneethmandalapu/praneethmandalapu/output/snake-dark.svg"/>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-dark-portrait.svg">
+  <source media="(max-width: 600px)" srcset="./assets/hero-light-portrait.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <img alt="Lidar-style scene: a self-driving car's scanner finds four objects, each a project of mine (DMV audit tool, OncoVision, Formula Slug telemetry, XAI research), with a short reason next to each." src="./assets/hero-light.svg" width="100%">
 </picture>
 
-<img src="./assets/footer.svg" width="100%" alt=""/>
+I'm a CS student at UC Santa Cruz. Right now I build LLM tools the California DMV actually uses, and I research how self-driving cars can explain their decisions.
 
-</div>
+I got into CS because it's open-ended. You can build almost anything with code.
+
+[portfolio](https://praneethmandalapu.github.io)
+
+## Decision log
+
+What I worked on, why I made the call I did, and what came of it.
+
+<a href="https://www.dmv.ca.gov">
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/log/dmv-dark-portrait.svg">
+  <source media="(max-width: 600px)" srcset="./assets/log/dmv-light-portrait.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/log/dmv-dark.svg">
+  <img alt="California DMV, Software Engineering Intern: Ship an LLM audit tool auditors can trust. Adopted by the audit team · 750+ auditor hrs/yr saved." src="./assets/log/dmv-light.svg" width="100%">
+</picture>
+</a>
+
+<details>
+<summary>More on California DMV</summary>
+
+- Containerized Python/FastAPI service that audits truck trip logs against Google Maps routes.
+- OCRs PDFs (RapidOCR/Tesseract) and uses an LLM judge to filter out irrelevant fields.
+- Rule-based PII stripping before every model call. Adopted by the audit team, saving 750+ auditor hours a year.
+- Test harness checks extractions against 500+ auditor-verified records and matches every field on PDF audits.
+- Integrated existing fingerprint scanners with Salesforce Cloud, cutting about 2 minutes of manual work per counter visit.
+- Building a customer-facing PWA chatbot to replace DMV QR codes and track each customer's completed steps.
+- Built Tableau dashboards on S3 / Athena / Snowflake / Redshift, escalated to Director level.
+
+</details>
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/log/xai-dark-portrait.svg">
+  <source media="(max-width: 600px)" srcset="./assets/log/xai-light-portrait.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/log/xai-dark.svg">
+  <img alt="UCSC XAI Lab, Research Auditor, Explainable AI for Autonomous Vehicles: Study how AVs can explain their own mistakes. XAI methods tested on BDD-X data and V&V stress tests." src="./assets/log/xai-light.svg" width="100%">
+</picture>
+
+<details>
+<summary>More on UCSC XAI Lab</summary>
+
+- Studying XAI methods for catching autonomous-vehicle errors using BDD-X data and V&V stress tests.
+
+</details>
+
+<a href="https://formulaslug.com">
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/log/fs-dark-portrait.svg">
+  <source media="(max-width: 600px)" srcset="./assets/log/fs-light-portrait.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/log/fs-dark.svg">
+  <img alt="Formula Slug, Data Systems & Telemetry Engineer: Trust the car's data before anyone analyzes it. 3M+ CAN data points parsed · 15+ contributors on one Git flow." src="./assets/log/fs-light.svg" width="100%">
+</picture>
+</a>
+
+<details>
+<summary>More on Formula Slug</summary>
+
+- Python ETL pipelines parsing 3M+ CAN bus data points, with schema checks isolating corrupted packets.
+- Battery thermal models in Python and C++ for pack heat dissipation, helping optimize power on straightaways.
+- Managed branching, code review, and release tagging in Git across 15+ software and hardware contributors.
+- Code: [praneethmandalapu-onboarding-fs25](https://github.com/praneethmandalapu/praneethmandalapu-onboarding-fs25)
+
+</details>
+
+<a href="https://peoplesense.ai">
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/log/peoplesense-dark-portrait.svg">
+  <source media="(max-width: 600px)" srcset="./assets/log/peoplesense-light-portrait.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/log/peoplesense-dark.svg">
+  <img alt="PeopleSense.ai, Engineering Intern: Automate the checks nobody wanted to run by hand. Per-device verification 45 → under 8 min across 50+ nodes." src="./assets/log/peoplesense-light.svg" width="100%">
+</picture>
+</a>
+
+<details>
+<summary>More on PeopleSense.ai</summary>
+
+- Automated hardware validation, network diagnostics, and firmware flashing across 50+ Linux IoT nodes in Python and Bash.
+- Cut per-device verification from 45 to under 8 minutes.
+- Pitched a phone-based BLE/Wi-Fi scanning extension to the sensing SDK.
+
+</details>
+
+## OncoVision
+
+<a href="https://github.com/bmvinesh/oncovision"><img src="./assets/oncovision.svg" width="100%" alt="OncoVision: 4th of 300+ · ASUS x NVIDIA AI Hackathon"/></a>
+
+Glioma growth forecasting, fully on-device. **4th of 300+ · ASUS x NVIDIA AI Hackathon.** I built it end to end.
+
+- Batched 3D reaction-diffusion solver in PyTorch/CUDA, 7x faster than NumPy.
+- 33B-parameter LLM served on-device at 69 tokens/s, so no patient data left the machine.
+- Rule-based judge removed 442 of 456 injected errors in the LLM's explanations, with zero false alarms.
+
+<details>
+<summary>How it works</summary>
+
+- Built end to end on an NVIDIA GB10 (ASUS Ascent GX10) with a 3D viewer.
+- XGBoost risk and growth models trained on 676 patients; pooled AUC 0.74 on held-out data.
+- Started as [OncoPulse](https://github.com/praneethmandalapu/QBIHack) on a MacBook Air with 20 hand-picked patients.
+
+It's a research demo, not for clinical use.
+
+</details>
+
+## Other things I've built
+
+- **[OncoPulse](https://github.com/praneethmandalapu/QBIHack)**: The first version, on an M4 MacBook Air. Breast (TCGA-BRCA) plus brain glioma (UCSF-LPTDG), 20 hand-picked patients. GitHub Pages viewer built from docs/index.html.
+- **PitWall** (in progress): Real-time EV telemetry platform. Streams 18 CAN signals at 10 Hz through Redis Streams and WebSockets at 100 ms latency. Every run stored in TimescaleDB for replay and run-to-run comparison.
+- **[praneethmandalapu.github.io](https://github.com/praneethmandalapu/praneethmandalapu.github.io)**: Portfolio site (TypeScript).
+- **[pmcposthog](https://github.com/praneethmandalapu/pmcposthog)**: Feature demo and slides.
+
+## Tools
+
+Mostly Python. Also C, C++, SQL, Bash, RISC-V Assembly, TypeScript. NumPy, Pandas, PyTorch, scikit-learn, XGBoost, SciPy, Docker, AWS (S3, Athena), CUDA, and a lot of Linux.

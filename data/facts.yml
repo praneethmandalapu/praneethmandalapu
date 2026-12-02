@@ -73,7 +73,8 @@ roles:
     team: UCSC Formula SAE Racing
     title: Data Systems & Telemetry Engineer
     dates: Sept 2025 – present
-    link: https://github.com/praneethmandalapu/praneethmandalapu-onboarding-fs25
+    link: https://formulaslug.com
+    repo: https://github.com/praneethmandalapu/praneethmandalapu-onboarding-fs25
     decision: Trust the car's data before anyone analyzes it
     because: Schema checks isolate corrupted CAN packets
     result: 3M+ CAN data points parsed · 15+ contributors on one Git flow
